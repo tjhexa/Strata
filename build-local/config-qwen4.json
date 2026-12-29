@@ -1,0 +1,23 @@
+{
+  "exe": "/home/tjhexa/development/llama.cpp/strata/Strata/build-local/strata",
+  "args": [
+    "--pack", "/home/tjhexa/development/llama.cpp/strata/Strata/build-local/qwen4-pack-trunk",
+    "--native", "/home/tjhexa/development/llama.cpp/strata/Strata/build-local/trunk40-UD-IQ4_XS.gguf",
+    "--native-dense-gguf", "/home/tjhexa/development/llama.cpp/strata/Strata/build-local/trunk40-UD-IQ4_XS.gguf",
+    "--ple-gguf", "/media/tjhexa/Acer/models/Qwen4-35B-A3B-UD-IQ4_XS/Qwen4-35B-A3B-UD-IQ4_XS-00002-of-00002.gguf",
+    "--expert-profile", "/home/tjhexa/development/llama.cpp/strata/Strata/terminal/data/qwen4_strp_ranks.bin",
+    "--expert-cache", "auto",
+    "--prefill", "4096",
+    "--vram-reserve-mib", "512",
+    "--kv", "int8",
+    "--max-context", "65536",
+    "--kv-resident", "32768",
+    "--mtp", "/home/tjhexa/development/llama.cpp/strata/Strata/build-local/mtp-rt-blk40",
+    "--spec", "4",
+    "--spec-min-p", "0.5"
+  ],
+  "cwd": "/home/tjhexa/development/llama.cpp/strata/Strata",
+  "tokenizer": "/home/tjhexa/development/llama.cpp/strata/Strata/build-local/qwen4-pack-trunk/tokenizer",
+  "model_name": "qwen4-35b-a3b-ud-iq4_xs",
+  "arch": "qwen4exp_q4_lite"
+}
