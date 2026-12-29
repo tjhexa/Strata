@@ -55,7 +55,18 @@ changes beyond this checkout.
 
 Start the server first (`./build-local/qwen4-web.sh start`), then:
 
+> **Important on this PC:** `~/.claude/settings.json` pins `"model": "deepseek-v4.1-flash"`
+> and an `env` block with `ANTHROPIC_BASE_URL=https://opencode.ai/inference/go/anthropic`,
+> `ANTHROPIC_AUTH_TOKEN=oc_sk_...`, and `ANTHROPIC_MODEL=deepseek-v4.1-flash`. Claude Code
+> 2.1.358 applies those settings over shell env vars, so plain env vars alone show
+> `deepseek-v4.1-flash · API Usage Billing` and send requests to opencode.ai. Isolate the
+> config directory with `CLAUDE_CONFIG_DIR` as below (no changes to `~/.claude/settings.json`).
+> Easiest: `./build-local/claude-qwen4.sh` starts the server if needed and runs Claude Code
+> with this isolated config directory; pass any `claude` args through, e.g.
+> `./build-local/claude-qwen4.sh -p "your task"`.
+
 ```bash
+CLAUDE_CONFIG_DIR="$PWD/build-local/claude-config" \
 ANTHROPIC_BASE_URL=http://127.0.0.1:8080 \
 ANTHROPIC_AUTH_TOKEN=strata-local \
 ANTHROPIC_MODEL=qwen4-35b-a3b-ud-iq4_xs \
@@ -68,12 +79,20 @@ DISABLE_AUTOUPDATER=1 \
 DISABLE_TELEMETRY=1 \
 CLAUDE_CODE_MAX_CONTEXT_TOKENS=65536 \
 CLAUDE_CODE_MAX_OUTPUT_TOKENS=8192 \
-claude
+claude --model qwen4-35b-a3b-ud-iq4_xs
 ```
 
-Or send a single prompt non-interactively: `claude -p "your task"` with the same env.
+Or send a single prompt non-interactively: `claude -p "your task" --model qwen4-35b-a3b-ud-iq4_xs`
+with the same env. Verified with `./build-local/claude-qwen4.sh -p "Reply with exactly: helper ok"`
+→ `helper ok`, served by the local engine (11.5K-token Claude Code prompt, 159.8 tok/s).
 
 ### Option B - persistent settings (Strata writes, with backup)
+
+> On this PC, `~/.claude/settings.json` currently has `"model": "deepseek-v4.1-flash"` at
+> the top level and the opencode.ai `env` block. `strata connect claude-code --write` merges
+> its `env` block over the old one, but does not remove that top-level `"model"`, so the
+> banner can still show deepseek. Either remove/change that `"model"` key yourself or use
+> Option A / `./build-local/claude-qwen4.sh`, which avoids touching your existing config.
 
 ```bash
 python3 terminal/strata.py connect claude-code \
